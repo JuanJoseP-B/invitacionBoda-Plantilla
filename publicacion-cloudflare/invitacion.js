@@ -7,7 +7,9 @@ const names = document.querySelector(".hero h1");
 const invitationBody = document.querySelector(".invitation-body");
 const page = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const motionPreview = new URLSearchParams(location.search).get("vista") === "animacion";
+// La experiencia animada es la presentación principal de esta invitación.
+// La vista alternativa conserva la preferencia de movimiento del dispositivo.
+const motionPreview = new URLSearchParams(location.search).get("vista") !== "sin-animacion";
 page.classList.toggle("motion-preview", motionPreview);
 let materialsReady;
 
