@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172338">
+  <meta name="description" content="Invitación a la boda de Bayron Bravo y Tania Espinoza, el 23 de enero de 2027.">
+  <title>Bayron &amp; Tania · 23 de enero de 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/relieve-azul.jpg" as="image">
+  <link rel="preload" href="assets/lacre-bt.png" as="image">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="boda.js" defer></script>
+  <script src="materiales.js" defer></script>
+  <script src="invitacion.js" defer></script>
+
+</head>
+<body>
+  <main>
+    <header class="opening" id="inicio" aria-label="Portada de la invitación">
+      <div class="hero">
+        <div class="hero-art">
+          <div class="hero-world" aria-hidden="true"></div>
+          <svg class="hero-arch-foreground" viewBox="0 0 941 1672" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <mask id="arch-cutout">
+                <rect width="941" height="1672" fill="white"/>
+                <path fill="black" d="M 154 367 C 165 273, 248 191, 341 174 Q 470 134, 599 174 C 692 191, 777 273, 787 367 L 784 448 L 789 1150 L 786 1424 L 154 1424 L 145 1150 L 150 448 Z"/>
+              </mask>
+            </defs>
+            <image href="assets/arco-alto.jpg" width="941" height="1672" mask="url(#arch-cutout)"/>
+          </svg>
+          <div class="curtain curtain-left" aria-hidden="true"></div>
+          <div class="curtain curtain-right" aria-hidden="true"></div>
+          <canvas class="curtain-mesh" aria-hidden="true" hidden></canvas>
+          <div class="hero-copy" id="portada">
+            <p class="eyebrow">Junto a nuestras familias<br>nos casamos</p>
+            <h1 tabindex="-1">
+              <span class="hero-name">Bayron<span class="name-shine" aria-hidden="true">Bayron</span></span>
+              <i>&amp;</i>
+              <span class="hero-name">Tania<span class="name-shine" aria-hidden="true">Tania</span></span>
+            </h1>
+            <time class="hero-date" datetime="2027-01-23">23 · 01 · 2027</time>
+          </div>
+        </div>
+      </div>
+      <div class="envelope-stage" id="sobre" hidden>
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-front"></div>
+          <div class="envelope-flap">
+            <svg class="envelope-seam" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path class="seam-edge" d="M0 22 L50 55 L100 22" />
+              <path class="seam-light" pathLength="1" d="M0 22 L50 55" />
+              <path class="seam-light" pathLength="1" d="M100 22 L50 55" />
+            </svg>
+          </div>
+          <canvas class="paper-mesh" aria-hidden="true" hidden></canvas>
+          <div class="seal">
+            <img src="assets/lacre-bt.png" width="440" height="445" alt="">
+          </div>
+        </div>
+        <button class="open-envelope" type="button" aria-label="Abrir el sobre" aria-controls="portada"></button>
+      </div>
+    </header>
+
+    <div class="invitation-body">
+    <section class="story paper" id="bienvenida" aria-labelledby="story-title">
+      <div class="story-inner">
+        <header class="story-header">
+          <img class="story-botanical story-reveal" src="assets/ramo.png" width="460" height="300" alt="" loading="lazy">
+          <p class="story-kicker story-reveal">Un sí para toda la vida</p>
+          <h2 id="story-title" class="story-reveal">Nuestra <i>historia</i></h2>
+        </header>
+        <figure class="story-art story-reveal">
+          <img src="assets/nuestra-historia.jpg" width="850" height="1275" alt="Ilustración de una pareja caminando bajo un paraguas en una calle iluminada por la luna" loading="lazy">
+        </figure>
+        <div class="story-text">
+          <span class="story-rule story-reveal" aria-hidden="true"></span>
+          <p class="story-caption story-reveal">Nuestro camino juntos</p>
+          <h3 class="story-reveal">Una historia de amor</h3>
+          <p class="story-reveal">Entre momentos compartidos, sueños y muchas razones para sonreír, fuimos construyendo una historia que hoy nos trae hasta aquí.</p>
+          <p class="story-reveal">Con el corazón lleno de ilusión, comenzamos un nuevo capítulo y queremos compartirlo contigo.</p>
+          <p class="story-signature story-reveal">Bayron <span>&amp;</span> Tania</p>
+        </div>
+        <div class="families">
+          <span class="story-rule story-reveal" aria-hidden="true"></span>
+          <h3 class="story-reveal">Con la bendición de nuestros padres</h3>
+          <div class="family-grid story-reveal">
+            <div>
+              <p class="family-label">Del novio</p>
+              <p>Gerci Adalverto Bravo Hernandez</p>
+              <p>Nelly Rubi Hernandez Arteaga</p>
+            </div>
+            <div>
+              <p class="family-label">De la novia</p>
+              <p>Ana Patricia Cortez Bastidas</p>
+              <p>Nombre por confirmar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="date-section" id="fecha" aria-labelledby="date-title">
+      <div>
+        <h2 id="date-title" class="reveal">El día <i>del sí</i></h2>
+        <div class="date-arch reveal">
+          <p class="eyebrow reveal">Sábado</p>
+          <time datetime="2027-01-23" class="reveal"><span>23</span> Enero · 2027</time>
+          <p class="date-pending reveal">Hora por confirmar</p>
+        </div>
+        <div id="countdown" class="countdown reveal" hidden aria-label="Cuenta regresiva hasta el inicio del día de la boda en Colombia">
+          <div><span data-unit="days">00</span><small>Días</small></div>
+          <div><span data-unit="hours">00</span><small>Horas</small></div>
+          <div><span data-unit="minutes">00</span><small>Min</small></div>
+          <div><span data-unit="seconds">00</span><small>Seg</small></div>
+        </div>
+        <p id="countdown-message" class="countdown-message" hidden></p>
+      </div>
+    </section>
+
+    <section class="venues paper" id="celebracion" aria-labelledby="venues-title">
+      <div>
+        <p class="eyebrow venue-heading-label reveal">Dónde</p>
+        <h2 id="venues-title" class="reveal">Dos lugares,<br><i>un mismo sí</i></h2>
+        <div class="venue-grid">
+          <article class="venue" data-event="ceremonia">
+            <img class="venue-art reveal" src="assets/iglesia-san-fernando.jpg" width="1200" height="674" alt="Acuarela de la fachada de la Parroquia San Fernando Rey" loading="lazy">
+            <div class="venue-details">
+              <p class="eyebrow reveal">Ceremonia</p>
+              <h3 class="reveal"><i>Parroquia San<br>Fernando Rey</i></h3>
+              <p data-venue class="reveal">Lugar y hora por confirmar</p>
+              <a class="text-link reveal" data-map hidden>Cómo llegar</a>
+            </div>
+          </article>
+          <article class="venue" data-event="recepcion">
+            <div class="venue-details">
+              <p class="eyebrow reveal">Recepción</p>
+              <h3 class="reveal">La celebración</h3>
+              <p data-venue class="reveal">Lugar y hora por confirmar</p>
+              <a class="text-link reveal" data-map hidden>Cómo llegar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="attire paper" id="vestuario" aria-labelledby="attire-title">
+      <div>
+        <p class="eyebrow reveal">Código de vestuario</p>
+        <h2 id="attire-title" class="reveal">Elegancia<br><i>formal</i></h2>
+        <div class="attire-outfits">
+          <figure class="attire-art reveal">
+            <img src="assets/vestido-formal.png" width="640" height="960" alt="Ilustración de un vestido largo formal en tonos azules" loading="lazy">
+          </figure>
+          <figure class="attire-art attire-suit reveal">
+            <img src="assets/traje-formal.png" width="640" height="960" alt="Ilustración de un traje formal azul oscuro con camisa y corbatín" loading="lazy">
+          </figure>
+        </div>
+        <p class="attire-description reveal">Acompáñanos con vestimenta formal.</p>
+        <p id="attire-colors" class="reveal">Tonos por confirmar</p>
+      </div>
+    </section>
+
+    <section class="gifts paper" id="regalos" aria-labelledby="gifts-title">
+      <div class="gifts-inner">
+        <img class="gifts-art reveal" src="assets/regalos-sobre.png" width="800" height="533" alt="" loading="lazy">
+        <p class="eyebrow reveal">Regalos</p>
+        <h2 id="gifts-title" class="reveal">Tu presencia,<br><i>nuestro regalo</i></h2>
+        <p class="gifts-copy reveal">Celebrar este día contigo es nuestro mayor regalo. Si deseas tener un detalle con nosotros, puedes entregarlo en un sobre durante la celebración.</p>
+      </div>
+    </section>
+
+    <section class="rsvp paper" id="confirmacion" aria-labelledby="rsvp-title">
+      <div class="rsvp-inner">
+        <p class="eyebrow reveal">Confirmación de asistencia</p>
+        <h2 id="rsvp-title" class="reveal">¿Nos acompañas?</h2>
+        <p class="rsvp-intro reveal">Nos hará mucha ilusión compartir este día contigo.</p>
+        <p class="rsvp-intro reveal">Pronto compartiremos cómo confirmar tu asistencia.</p>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <div>
+        <p class="reveal">Nos vemos bajo el arco</p>
+        <p class="signature reveal">Bayron <i>&amp;</i> Tania</p>
+        <a class="text-link reveal" href="#inicio">Volver al inicio</a>
+      </div>
+    </footer>
+    </div>
+  </main>
+</body>
+</html>
