@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmaciones · Bayron y Tania</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="admin-content">
+    <p class="eyebrow">Bayron &amp; Tania</p>
+    <h1>Confirmaciones</h1>
+    <form id="admin-login" class="admin-login">
+      <label for="admin-user">Usuario</label>
+      <input id="admin-user" type="text" autocomplete="username" required>
+      <label for="admin-password">Clave de administrador</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="submit-rsvp">Ver respuestas</button>
+    </form>
+    <p id="admin-status" role="status"></p>
+    <section id="admin-results" hidden aria-labelledby="admin-title">
+      <div class="admin-summary">
+        <h2 id="admin-title">Respuestas</h2>
+        <p id="admin-total"></p>
+        <button type="button" id="admin-refresh">Actualizar</button>
+        <button type="button" id="admin-logout">Cerrar sesión</button>
+      </div>
+      <div id="admin-list" class="admin-list"></div>
+    </section>
+  </main>
+</body>
+</html>

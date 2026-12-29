@@ -14,6 +14,7 @@
   <script src="boda.js" defer></script>
   <script src="materiales.js" defer></script>
   <script src="invitacion.js" defer></script>
+  <script src="asistencia.js" defer></script>
 
 </head>
 <body>
@@ -177,7 +178,27 @@
         <p class="eyebrow reveal">Confirmación de asistencia</p>
         <h2 id="rsvp-title" class="reveal">¿Nos acompañas?</h2>
         <p class="rsvp-intro reveal">Nos hará mucha ilusión compartir este día contigo.</p>
-        <p class="rsvp-intro reveal">Pronto compartiremos cómo confirmar tu asistencia.</p>
+        <form id="rsvp-form" class="rsvp-form reveal">
+          <label for="guest-name">Tu nombre</label>
+          <input id="guest-name" name="nombre" autocomplete="name" maxlength="120" required placeholder="Nombre y apellido">
+          <fieldset>
+            <legend>¿Asistirás?</legend>
+            <div class="attendance-options">
+              <label><input type="radio" name="asistencia" value="si" required><span>Sí, asistiré<small>Con mucha ilusión</small></span></label>
+              <label><input type="radio" name="asistencia" value="no"><span>No podré ir<small>Los acompaño de corazón</small></span></label>
+            </div>
+          </fieldset>
+          <div id="guest-count-field" hidden>
+            <label for="guest-count">¿Cuántas personas asistirán?</label>
+            <div class="guest-stepper">
+              <button type="button" id="guest-minus" aria-label="Disminuir personas">−</button>
+              <input id="guest-count" name="personas" type="number" min="1" max="20" value="1" inputmode="numeric">
+              <button type="button" id="guest-plus" aria-label="Agregar persona">+</button>
+            </div>
+          </div>
+          <button class="submit-rsvp" type="submit">Enviar confirmación</button>
+          <p id="rsvp-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 

@@ -1,7 +1,17 @@
 {
   "name": "invitacionboda-plantilla",
   "compatibility_date": "2026-12-03",
+  "main": "./worker.js",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "boda-asistencias",
+      "database_id": "64b6ac02-239c-49a8-8551-865512f9eb2e"
+    }
+  ],
   "assets": {
-    "directory": "./publicacion-cloudflare"
+    "directory": "./publicacion-cloudflare",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*", "/admin.html"]
   }
 }
