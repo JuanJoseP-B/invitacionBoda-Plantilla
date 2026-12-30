@@ -16,6 +16,7 @@ const musicLabel = musicToggle.querySelector('.music-label');
 let musicSuppressed = false;
 let openingStarted = false;
 let openingTimer;
+let pageActive = true;
 
 function updateMusicControl() {
   const playing = !music.paused;
@@ -27,13 +28,27 @@ function updateMusicControl() {
 }
 
 async function startMusic() {
-  if (musicSuppressed) return;
+  if (musicSuppressed || document.hidden || !pageActive) return;
   try { await music.play(); } catch { /* El navegador puede requerir una interacción. */ }
+  if (document.hidden || !pageActive) music.pause();
   updateMusicControl();
 }
 
-music.addEventListener('play', updateMusicControl);
+music.addEventListener('play', () => {
+  if (document.hidden || !pageActive) music.pause();
+  updateMusicControl();
+});
 music.addEventListener('pause', updateMusicControl);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) music.pause();
+  else if (pageActive && (openingStarted || envelope.hidden)) startMusic();
+});
+window.addEventListener('pagehide', () => { pageActive = false; music.pause(); });
+window.addEventListener('pageshow', () => {
+  pageActive = true;
+  if (!document.hidden && (openingStarted || envelope.hidden)) startMusic();
+});
+document.querySelectorAll('[data-map]').forEach(link => link.addEventListener('click', () => music.pause()));
 musicToggle.addEventListener('click', () => {
   if (!music.paused) {
     musicSuppressed = true;
