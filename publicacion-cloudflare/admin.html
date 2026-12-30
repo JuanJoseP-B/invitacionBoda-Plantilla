@@ -3,10 +3,21 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Confirmaciones · Bayron y Tania</title>
-  <link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="admin.css?v=1">
-  <script src="coincidencias.js?v=1" defer></script><script src="admin.js?v=2" defer></script>
+  <link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="admin.css?v=2">
+  <script src="coincidencias.js?v=1" defer></script><script src="admin.js?v=3" defer></script>
 </head>
 <body class="admin-page">
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <p class="eyebrow">Confirmación</p><h2 id="edit-title">Editar respuesta</h2>
+      <p>Los cambios se aplican a toda la respuesta, incluidos sus acompañantes.</p>
+      <label for="edit-name">Nombre del titular</label><input id="edit-name" minlength="2" maxlength="120" required>
+      <label for="edit-attendance">Asistencia</label><select id="edit-attendance"><option value="si">Sí asistirá</option><option value="no">No asistirá</option></select>
+      <div id="edit-companions-section"><div class="edit-companion-title"><label>Acompañantes</label><button id="edit-add" type="button">+ Agregar</button></div><div id="edit-companions"></div><p class="edit-hint">El total se calcula con el titular y sus acompañantes.</p></div>
+      <p id="edit-status" role="status"></p>
+      <div class="edit-actions"><button type="button" id="edit-cancel">Cancelar</button><button type="submit" class="edit-save">Guardar cambios</button></div>
+    </form>
+  </dialog>
   <main class="admin-content">
     <header class="admin-header">
       <div><p class="eyebrow">Bayron &amp; Tania · 23 de enero de 2027</p><h1>Confirmaciones</h1><p>Un lugar para organizar a quienes comparten este día con ustedes.</p></div>
@@ -36,6 +47,7 @@
           <div><label for="admin-filter">Estado</label><select id="admin-filter"><option value="todas">Todas las respuestas</option><option value="si">Asistirán</option><option value="no">No asistirán</option><option value="duplicados">Posibles coincidencias</option></select></div>
         </div>
         <div id="admin-list" class="admin-list"></div>
+        <div class="admin-reset"><button type="button" id="admin-clear">Eliminar todas las respuestas</button><p>Esta acción elimina todos los titulares y acompañantes registrados.</p></div>
       </div>
     </section>
   </main>

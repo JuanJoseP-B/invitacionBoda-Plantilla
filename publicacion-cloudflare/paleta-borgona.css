@@ -178,3 +178,9 @@ body { color: #242124; }
 @keyframes success-appear { from { opacity:0; transform:translateY(1rem) scale(.9); } to { opacity:1; transform:none; } }
 @keyframes success-glint { to { transform:translateX(100%); } }
 @media (prefers-reduced-motion:reduce) { .rsvp-success[open], .rsvp-success::before { animation:none; } }
+.rsvp-form .submit-rsvp { position:relative; overflow:hidden; transition:transform .2s ease,box-shadow .2s ease; }
+.rsvp-form .submit-rsvp:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 .45rem 1rem #74334835; }
+.rsvp-form .submit-rsvp:not(:disabled):active { transform:scale(.98); }
+.rsvp-form .submit-rsvp.is-sending::after { content:''; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,#ffffff70 50%,transparent 70%); animation:sending-shimmer 1.1s ease-in-out infinite; }
+@keyframes sending-shimmer { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
+@media (prefers-reduced-motion:reduce) { .rsvp-form .submit-rsvp, .rsvp-form .submit-rsvp.is-sending::after { transition:none; animation:none; } }

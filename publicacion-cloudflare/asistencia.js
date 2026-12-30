@@ -55,6 +55,8 @@ rsvpForm.addEventListener("submit", async (event) => {
   const submit = rsvpForm.querySelector("[type=submit]");
   const attendance = rsvpForm.elements.asistencia.value;
   submit.disabled = true;
+  submit.classList.add('is-sending');
+  submit.textContent = 'Enviando confirmación…';
   rsvpStatus.textContent = "Enviando tu confirmación…";
   try {
     const response = await fetch("/api/asistencia", {
@@ -81,5 +83,7 @@ rsvpForm.addEventListener("submit", async (event) => {
     rsvpStatus.textContent = "No fue posible enviar la confirmación. Inténtalo de nuevo.";
   } finally {
     submit.disabled = false;
+    submit.classList.remove('is-sending');
+    submit.textContent = 'Enviar confirmación';
   }
 });

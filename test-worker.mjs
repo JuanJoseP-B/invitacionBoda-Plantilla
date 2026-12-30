@@ -7,7 +7,7 @@ db.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
 const DB = { prepare(sql) { return { bind(...v) { return {
   async first() { return db.prepare(sql).get(...v) ?? null; },
   async run() { return db.prepare(sql).run(...v); },
-}; }, async all() { return { results: db.prepare(sql).all() }; } }; } };
+}; }, async all() { return { results: db.prepare(sql).all() }; }, async run() { return db.prepare(sql).run(); } }; } };
 const env = { DB, ADMIN_PASSWORD: 'test-only-password', ASSETS: { fetch: () => new Response('asset') } };
 const post = data => worker.fetch(new Request('https://example.test/api/asistencia', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }), env);
 const admin = (password, ip = '192.0.2.1') => worker.fetch(new Request('https://example.test/api/admin/respuestas', { headers: { 'CF-Connecting-IP': ip, Authorization: 'Basic ' + btoa('admin:' + password) } }), env);
@@ -27,6 +27,22 @@ assert.equal(result.status, 200);
 const saved = (await result.json()).respuestas[0];
 assert.equal(saved.personas, 2);
 assert.deepEqual(saved.acompanantes, ['María Pérez']);
+assert.equal(saved.id, sample.id);
+const mutate = (method, id, data, password = 'test-only-password') => worker.fetch(new Request(`https://example.test/api/admin/respuestas/${id}`, { method, headers: { 'CF-Connecting-IP':'192.0.2.5', Authorization:'Basic '+btoa('admin:'+password), 'Content-Type':'application/json', 'X-Requested-With':'wedding-admin' }, ...(data ? {body:JSON.stringify(data)} : {}) }), env);
+assert.equal((await mutate('PUT',sample.id,{nombre:'Invitado Editado',asistencia:'si',acompanantes:['Otra Persona']},'wrong')).status,401);
+assert.equal((await mutate('PUT',sample.id,{nombre:'Invitado Editado',asistencia:'si',acompanantes:['Otra Persona']})).status,200);
+assert.equal(db.prepare('SELECT nombre FROM respuestas WHERE id = ?').get(sample.id).nombre,'Invitado Editado');
+assert.equal((await mutate('PUT',sample.id,{nombre:'X',asistencia:'si',acompanantes:[]})).status,400);
+assert.equal((await mutate('DELETE',sample.id,null,'wrong')).status,401);
+assert.equal((await mutate('DELETE',sample.id)).status,200);
+assert.equal(db.prepare('SELECT count(*) AS n FROM respuestas').get().n,0);
+assert.equal((await mutate('DELETE',sample.id)).status,404);
+assert.equal((await post({ ...sample, id:'a6f6089c-e108-49ee-8cdd-e6ab32bba222' })).status,200);
+const clear = (password) => worker.fetch(new Request('https://example.test/api/admin/respuestas', {method:'DELETE',headers:{'CF-Connecting-IP':'192.0.2.7', Authorization:'Basic '+btoa('admin:'+password), 'X-Requested-With':'wedding-admin'}}),env);
+assert.equal((await clear('wrong')).status,401);
+assert.equal(db.prepare('SELECT count(*) AS n FROM respuestas').get().n,1);
+assert.equal((await clear('test-only-password')).status,200);
+assert.equal(db.prepare('SELECT count(*) AS n FROM respuestas').get().n,0);
 for (let i = 0; i < 10; i++) assert.equal((await admin('wrong', '192.0.2.2')).status, 401);
 assert.equal((await admin('wrong', '192.0.2.2')).status, 429);
 assert.equal((await admin('test-only-password', '192.0.2.3')).status, 200);
