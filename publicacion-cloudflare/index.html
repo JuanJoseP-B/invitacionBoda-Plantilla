@@ -11,10 +11,10 @@
   <link rel="preload" href="assets/relieve-blanco.png" as="image">
   <link rel="preload" href="assets/lacre-bt.png" as="image">
   <link rel="stylesheet" href="estilos.css?v=20261203-5">
-  <link rel="stylesheet" href="paleta-borgona.css?v=13">
+  <link rel="stylesheet" href="paleta-borgona.css?v=14">
   <script src="boda.js?v=2" defer></script>
   <script src="materiales.js?v=3" defer></script>
-  <script src="invitacion.js?v=20261203-4" defer></script>
+  <script src="invitacion.js?v=20261203-5" defer></script>
   <script src="asistencia.js?v=3" defer></script>
 
 </head>
@@ -26,7 +26,7 @@
     <p id="success-description">Gracias por responder. Tu confirmación quedó guardada.</p>
     <button type="button" id="success-close">Continuar</button>
   </dialog>
-  <audio id="wedding-music" src="assets/hasta-mi-final.mp3" preload="none" loop></audio>
+  <audio id="wedding-music" src="assets/hasta-mi-final.mp3" preload="auto" loop></audio>
   <button class="music-toggle" type="button" aria-label="Activar música" aria-pressed="false" hidden>
     <span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Activar música</span>
   </button>
@@ -67,7 +67,7 @@
             <img class="envelope-floral-accent envelope-floral-left" src="assets/ramillete-separador.png" alt="">
             <img class="envelope-floral-accent envelope-floral-right" src="assets/ramillete-separador.png" alt="">
             <svg class="envelope-seam" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <path class="seam-edge" d="M0 22 L50 55 L100 22" />
+              <path class="seam-edge" pathLength="1" d="M0 22 L50 55 L100 22" />
               <path class="seam-light" pathLength="1" d="M0 22 L50 55" />
               <path class="seam-light" pathLength="1" d="M100 22 L50 55" />
             </svg>
@@ -77,7 +77,7 @@
             <img src="assets/lacre-bt.png" width="440" height="445" alt="">
           </div>
         </div>
-        <span class="open-envelope" aria-hidden="true"></span>
+        <button class="open-envelope" type="button" aria-label="Abrir invitación"></button>
       </div>
     </header>
 

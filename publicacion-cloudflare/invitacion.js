@@ -14,6 +14,8 @@ const music = document.querySelector('#wedding-music');
 const musicToggle = document.querySelector('.music-toggle');
 const musicLabel = musicToggle.querySelector('.music-label');
 let musicSuppressed = false;
+let openingStarted = false;
+let openingTimer;
 
 function updateMusicControl() {
   const playing = !music.paused;
@@ -42,12 +44,23 @@ musicToggle.addEventListener('click', () => {
   }
 });
 
+// Si el navegador bloqueó la reproducción automática, el primer toque la habilita.
+function retryMusicOnInteraction(event) {
+  if (event.target.closest('.music-toggle') || musicSuppressed || !music.paused) return;
+  if (openingStarted || envelope.hidden) startMusic();
+}
+document.addEventListener('pointerdown', retryMusicOnInteraction);
+document.addEventListener('keydown', retryMusicOnInteraction);
+
 function waitForAnimations(target, options) {
   return Promise.allSettled(target.getAnimations(options).map(animation => animation.finished));
 }
 
 async function openInvitation() {
   startMusic();
+  if (openingStarted) return;
+  openingStarted = true;
+  window.clearTimeout(openingTimer);
   if (!reducedMotion.matches || motionPreview) {
     envelope.classList.add("is-tracing");
     await waitForAnimations(flap, { subtree: true });
@@ -87,7 +100,8 @@ if (!location.hash || location.hash === "#inicio") {
   if (!reducedMotion.matches || motionPreview) {
     materialsReady = weddingMaterialMotion.prepare(opening).catch(() => null);
   }
-  window.setTimeout(openInvitation, 6000);
+  envelope.querySelector('.open-envelope').addEventListener('click', openInvitation);
+  openingTimer = window.setTimeout(openInvitation, 4000);
 } else {
   musicToggle.hidden = false;
   startMusic();
