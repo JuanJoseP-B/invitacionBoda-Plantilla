@@ -11,6 +11,7 @@
   <main class="admin-content">
     <p class="eyebrow">Bayron &amp; Tania</p>
     <h1>Confirmaciones</h1>
+    <p>Consulta las respuestas y los nombres de quienes asistirán.</p>
     <form id="admin-login" class="admin-login">
       <label for="admin-user">Usuario</label>
       <input id="admin-user" type="text" autocomplete="username" required>
@@ -25,6 +26,12 @@
         <p id="admin-total"></p>
         <button type="button" id="admin-refresh">Actualizar</button>
         <button type="button" id="admin-logout">Cerrar sesión</button>
+      </div>
+      <div class="admin-filters">
+        <label for="admin-search">Buscar por nombre</label>
+        <input id="admin-search" type="search" placeholder="Nombre del invitado o acompañante">
+        <label for="admin-filter">Mostrar respuestas</label>
+        <select id="admin-filter"><option value="todas">Todas</option><option value="si">Asistirán</option><option value="no">No asistirán</option></select>
       </div>
       <div id="admin-list" class="admin-list"></div>
     </section>

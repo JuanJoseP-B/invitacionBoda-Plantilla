@@ -3,7 +3,8 @@ CREATE TABLE IF NOT EXISTS respuestas (
   nombre TEXT NOT NULL,
   asistencia TEXT NOT NULL CHECK (asistencia IN ('si', 'no')),
   personas INTEGER NOT NULL,
-  fecha TEXT NOT NULL
+  fecha TEXT NOT NULL,
+  acompanantes TEXT
 );
 
 CREATE TABLE IF NOT EXISTS intentos_admin (

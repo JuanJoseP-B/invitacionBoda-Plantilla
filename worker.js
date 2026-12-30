@@ -28,25 +28,28 @@ async function listAttendance(request, env) {
   if (attempt.intentos > 10) return json({ error: 'Demasiados intentos. Inténtalo más tarde.' }, 429);
   if (!await authorized(request, env)) return json({ error: 'Usuario o contraseña incorrectos' }, 401);
   await env.DB.prepare('DELETE FROM intentos_admin WHERE clave = ?').bind(key).run();
-  const result = await env.DB.prepare('SELECT nombre, asistencia, personas, fecha FROM respuestas ORDER BY fecha DESC').all();
-  return json({ respuestas: result.results });
+  const result = await env.DB.prepare('SELECT nombre, asistencia, personas, fecha, acompanantes FROM respuestas ORDER BY fecha DESC').all();
+  return json({ respuestas: result.results.map(row => ({ ...row, acompanantes: row.acompanantes ? JSON.parse(row.acompanantes) : null })) });
 }
 
 async function saveAttendance(request, env) {
   if (request.method !== 'POST') return json({ error: 'Método no permitido' }, 405);
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) return json({ error: 'Formato no válido' }, 415);
-  if (Number(request.headers.get('content-length') || 0) > 4096) return json({ error: 'Datos demasiado extensos' }, 413);
+  if (Number(request.headers.get('content-length') || 0) > 16384) return json({ error: 'Datos demasiado extensos' }, 413);
   let data;
   try {
     const text = await request.text();
-    if (new TextEncoder().encode(text).length > 4096) return json({ error: 'Datos demasiado extensos' }, 413);
+    if (new TextEncoder().encode(text).length > 16384) return json({ error: 'Datos demasiado extensos' }, 413);
     data = JSON.parse(text);
   } catch { return json({ error: 'Datos no válidos' }, 400); }
   const nombre = typeof data?.nombre === 'string' ? data.nombre.trim() : '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(data?.id || '') || nombre.length < 2 || nombre.length > 120 || !['si', 'no'].includes(data.asistencia) || !Number.isInteger(data.personas) || (data.asistencia === 'si' ? data.personas < 1 || data.personas > 20 : data.personas !== 0)) return json({ error: 'Revisa los datos ingresados' }, 400);
-  const existing = await env.DB.prepare('SELECT nombre, asistencia, personas FROM respuestas WHERE id = ?').bind(data.id).first();
-  if (existing && (existing.nombre !== nombre || existing.asistencia !== data.asistencia || existing.personas !== data.personas)) return json({ error: 'La confirmación ya existe con otros datos' }, 409);
-  await env.DB.prepare('INSERT OR IGNORE INTO respuestas (id, nombre, asistencia, personas, fecha) VALUES (?, ?, ?, ?, ?)').bind(data.id, nombre, data.asistencia, data.personas, new Date().toISOString()).run();
+  const invitados = data.acompanantes;
+  if (invitados !== undefined && (!Array.isArray(invitados) || invitados.length !== (data.asistencia === 'si' ? data.personas - 1 : 0) || invitados.some(n => typeof n !== 'string' || n.trim().length < 2 || n.trim().length > 120))) return json({ error: 'Escribe el nombre de cada acompañante' }, 400);
+  const acompanantes = invitados === undefined ? null : JSON.stringify(invitados.map(n => n.trim()));
+  const existing = await env.DB.prepare('SELECT nombre, asistencia, personas, acompanantes FROM respuestas WHERE id = ?').bind(data.id).first();
+  if (existing && (existing.nombre !== nombre || existing.asistencia !== data.asistencia || existing.personas !== data.personas || existing.acompanantes !== acompanantes)) return json({ error: 'La confirmación ya existe con otros datos' }, 409);
+  await env.DB.prepare('INSERT OR IGNORE INTO respuestas (id, nombre, asistencia, personas, fecha, acompanantes) VALUES (?, ?, ?, ?, ?, ?)').bind(data.id, nombre, data.asistencia, data.personas, new Date().toISOString(), acompanantes).run();
   return json({ guardado: true });
 }
 

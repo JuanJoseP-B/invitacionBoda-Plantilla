@@ -530,6 +530,10 @@ a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid cur
 .guest-stepper button:disabled { opacity: .45; cursor: default; }
 .guest-stepper input { width: 100%; border: 0; background: transparent; text-align: center; color: var(--ink); font: 1.5rem var(--serif); appearance: textfield; }
 .guest-stepper input::-webkit-inner-spin-button, .guest-stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.form-hint { margin: .45rem 0; color: #53647b; font: .9rem/1.5 "DM Sans", sans-serif; letter-spacing: 0; text-transform: none; }
+.guest-names { display: grid; gap: .85rem; margin-top: 1rem; }
+.guest-names > div { display: grid; gap: .4rem; }
+.guest-names input { width: 100%; }
 .submit-rsvp { min-height: 3rem; padding: .7rem 1rem; border: 0; border-radius: .5rem; background: #344c6d; color: white; font: 600 .95rem "DM Sans", sans-serif; cursor: pointer; }
 .submit-rsvp:disabled { opacity: .65; }
 #rsvp-status, #admin-status { min-height: 1.5rem; margin: .2rem 0 0; text-align: center; color: #435a77; }
@@ -544,6 +548,12 @@ a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid cur
 .admin-list article { padding: 1rem; border: 1px solid #ccd6e3; border-radius: .5rem; background: #fffefa; }
 .admin-list h3 { font-size: 1.7rem; }
 .admin-list time { color: #667b98; font-size: .8rem; }
+.admin-list ul { margin: .35rem 0 .7rem; padding-left: 1.35rem; }
+.admin-list .companions-label { margin-top: .75rem; font-weight: 600; }
+.admin-list time { display: block; margin-top: .7rem; }
+.admin-filters { display: grid; gap: .45rem; margin: 1.5rem 0; }
+.admin-filters label { color: #5c6f89; font-size: .85rem; font-weight: 600; }
+.admin-filters input, .admin-filters select { width: 100%; padding: .8rem; border: 1px solid #b8c5d5; border-radius: .5rem; background: #fffefa; color: var(--ink); font: 1rem "DM Sans", sans-serif; }
 .closing { padding-block: clamp(4rem, 10vw, 7rem); color: var(--ivory); background: radial-gradient(ellipse at 50% 0%, #3b506e, transparent 70%), var(--night); }
 .signature { font: 500 clamp(2.8rem, 7vw, 5rem)/1 var(--serif); margin-block: .25em .4em; }
 .signature i { color: var(--silver); }
