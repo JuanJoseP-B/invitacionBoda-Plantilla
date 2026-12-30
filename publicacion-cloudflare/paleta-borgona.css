@@ -99,3 +99,14 @@
 .couple-photo img, .story-art.couple-photo img { display: block; width: 100%; height: auto; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
 .family-photo { margin-top: 2.5rem; margin-bottom: 0; }
 .attire-photo { margin-top: 0; margin-bottom: 2.3rem; }
+
+/* Espacios más cercanos entre las fotografías, la fecha y los lugares. */
+.story { padding-bottom: clamp(2rem, 5vw, 3rem); }
+.date-section { padding-top: clamp(2rem, 5vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.date-section .couple-photo { margin-block: 1.4rem .5rem; }
+.venues { padding-top: clamp(1.5rem, 4vw, 2.5rem); padding-bottom: clamp(2rem, 5vw, 3rem); }
+.venue-grid { margin-top: 1.3rem; gap: .5rem; }
+.venue { padding-bottom: 1rem; }
+.venue-details .chapel-name { font-size: clamp(2.65rem, 8vw, 3.65rem); line-height: 1.05; }
+.family-photo { margin-top: 1.5rem; }
+.attire-photo { margin-bottom: 1.5rem; }
