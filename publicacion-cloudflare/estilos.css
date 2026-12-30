@@ -518,6 +518,7 @@ a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid cur
   75% { transform: rotate(-.35deg) skewX(.2deg); }
 }
 .rsvp-inner { max-width: 40rem; margin: auto; padding: 2.5rem 1rem; }
+.rsvp-art { display: block; width: min(63vw, 16rem); height: auto; margin: 0 auto 1.1rem; filter: drop-shadow(0 9px 12px #344c6d18); }
 .rsvp-intro { max-width: 25rem; margin: 1.3rem auto 0; font: 500 1.3rem/1.4 var(--serif); }
 .rsvp-form, .admin-login { display: grid; gap: .7rem; text-align: left; max-width: 27rem; margin: 2rem auto 0; }
 .rsvp-unfold { position: relative; isolation: isolate; }
