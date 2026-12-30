@@ -1,39 +1,42 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Confirmaciones · Bayron y Tania</title>
-  <link rel="stylesheet" href="estilos.css">
-  <script src="admin.js" defer></script>
+  <link rel="stylesheet" href="estilos.css"><link rel="stylesheet" href="admin.css?v=1">
+  <script src="coincidencias.js?v=1" defer></script><script src="admin.js?v=2" defer></script>
 </head>
 <body class="admin-page">
   <main class="admin-content">
-    <p class="eyebrow">Bayron &amp; Tania</p>
-    <h1>Confirmaciones</h1>
-    <p>Consulta las respuestas y los nombres de quienes asistirán.</p>
+    <header class="admin-header">
+      <div><p class="eyebrow">Bayron &amp; Tania · 23 de enero de 2027</p><h1>Confirmaciones</h1><p>Un lugar para organizar a quienes comparten este día con ustedes.</p></div>
+      <button type="button" id="admin-logout" class="admin-logout" hidden>Cerrar sesión</button>
+    </header>
     <form id="admin-login" class="admin-login">
-      <label for="admin-user">Usuario</label>
-      <input id="admin-user" type="text" autocomplete="username" required>
-      <label for="admin-password">Clave de administrador</label>
-      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <h2>Bienvenidos</h2><p>Ingresa para consultar las confirmaciones.</p>
+      <label for="admin-user">Usuario</label><input id="admin-user" type="text" autocomplete="username" required>
+      <label for="admin-password">Clave de administrador</label><input id="admin-password" type="password" autocomplete="current-password" required>
       <button type="submit" class="submit-rsvp">Ver respuestas</button>
     </form>
-    <p id="admin-status" role="status"></p>
+    <p id="admin-status" role="status" aria-live="polite"></p>
     <section id="admin-results" hidden aria-labelledby="admin-title">
-      <div class="admin-summary">
-        <h2 id="admin-title">Respuestas</h2>
-        <p id="admin-total"></p>
-        <button type="button" id="admin-refresh">Actualizar</button>
-        <button type="button" id="admin-logout">Cerrar sesión</button>
+      <div class="section-heading"><div><p class="eyebrow">Resumen de la celebración</p><h2 id="admin-title">Sus invitados</h2></div><button type="button" id="admin-refresh" class="secondary-button">↻ Actualizar</button></div>
+      <div class="admin-stats" aria-label="Resumen de confirmaciones">
+        <article><span>Personas que asistirán</span><strong id="stat-people">0</strong><small>Incluye acompañantes</small></article>
+        <article><span>Confirmaciones</span><strong id="stat-yes">0</strong><small>Respuestas afirmativas</small></article>
+        <article><span>No asistirán</span><strong id="stat-no">0</strong><small>Respuestas recibidas</small></article>
+        <article class="stat-warning"><span>Posibles coincidencias</span><strong id="stat-duplicates">0</strong><small>Personas por revisar</small></article>
       </div>
-      <div class="admin-filters">
-        <label for="admin-search">Buscar por nombre</label>
-        <input id="admin-search" type="search" placeholder="Nombre del invitado o acompañante">
-        <label for="admin-filter">Mostrar respuestas</label>
-        <select id="admin-filter"><option value="todas">Todas</option><option value="si">Asistirán</option><option value="no">No asistirán</option></select>
+      <p class="count-note">Los totales incluyen todas las respuestas recibidas, incluso las posibles coincidencias. Revísalas antes de dar por definitivo el número de invitados.</p>
+      <div id="duplicate-notice" class="duplicate-notice" hidden><strong>Hay nombres que podrían estar repetidos</strong><p>Compara las respuestas antes de decidir: nombres parecidos no siempre pertenecen a la misma persona. No se ha eliminado ni modificado ninguna respuesta.</p></div>
+      <div class="list-panel">
+        <div class="list-heading"><div><p class="eyebrow">Detalle de respuestas</p><h2>Listado de personas</h2><p id="visible-count" aria-live="polite"></p></div></div>
+        <div class="admin-filters">
+          <div><label for="admin-search">Buscar por nombre</label><input id="admin-search" type="search" placeholder="Nombre del invitado o acompañante"></div>
+          <div><label for="admin-filter">Estado</label><select id="admin-filter"><option value="todas">Todas las respuestas</option><option value="si">Asistirán</option><option value="no">No asistirán</option><option value="duplicados">Posibles coincidencias</option></select></div>
+        </div>
+        <div id="admin-list" class="admin-list"></div>
       </div>
-      <div id="admin-list" class="admin-list"></div>
     </section>
   </main>
 </body>

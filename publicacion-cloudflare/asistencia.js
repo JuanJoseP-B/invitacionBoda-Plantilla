@@ -3,6 +3,8 @@ const guestCount = document.querySelector("#guest-count");
 const countField = document.querySelector("#guest-count-field");
 const rsvpStatus = document.querySelector("#rsvp-status");
 const guestNames = document.querySelector("#guest-names");
+const successDialog = document.querySelector('#rsvp-success');
+document.querySelector('#success-close').addEventListener('click', () => successDialog.close());
 let responseId = crypto.randomUUID();
 
 function updateCount(value) {
@@ -72,6 +74,9 @@ rsvpForm.addEventListener("submit", async (event) => {
     countField.hidden = true;
     updateCount(1);
     responseId = crypto.randomUUID();
+    if (typeof successDialog.showModal === 'function' && !successDialog.open) {
+      try { successDialog.showModal(); } catch { /* El mensaje de estado sigue visible. */ }
+    }
   } catch {
     rsvpStatus.textContent = "No fue posible enviar la confirmación. Inténtalo de nuevo.";
   } finally {

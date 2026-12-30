@@ -11,14 +11,21 @@
   <link rel="preload" href="assets/relieve-blanco.png" as="image">
   <link rel="preload" href="assets/lacre-bt.png" as="image">
   <link rel="stylesheet" href="estilos.css?v=20261203-5">
-  <link rel="stylesheet" href="paleta-borgona.css?v=11">
+  <link rel="stylesheet" href="paleta-borgona.css?v=12">
   <script src="boda.js?v=2" defer></script>
   <script src="materiales.js?v=3" defer></script>
   <script src="invitacion.js?v=20261203-4" defer></script>
-  <script src="asistencia.js" defer></script>
+  <script src="asistencia.js?v=2" defer></script>
 
 </head>
 <body>
+  <dialog id="rsvp-success" class="rsvp-success" aria-labelledby="success-title" aria-describedby="success-description">
+    <div class="success-sparkle" aria-hidden="true">✧</div>
+    <p class="success-kicker">Confirmación recibida</p>
+    <h2 id="success-title">¡Enviada con éxito!</h2>
+    <p id="success-description">Gracias por responder. Tu confirmación quedó guardada.</p>
+    <button type="button" id="success-close">Continuar</button>
+  </dialog>
   <audio id="wedding-music" src="assets/hasta-mi-final.mp3" preload="none" loop></audio>
   <button class="music-toggle" type="button" aria-label="Activar música" aria-pressed="false" hidden>
     <span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Activar música</span>
