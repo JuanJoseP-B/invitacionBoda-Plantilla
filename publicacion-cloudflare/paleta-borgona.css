@@ -110,3 +110,19 @@
 .venue-details .chapel-name { font-size: clamp(2.65rem, 8vw, 3.65rem); line-height: 1.05; }
 .family-photo { margin-top: 1.5rem; }
 .attire-photo { margin-bottom: 1.5rem; }
+
+/* Contraste para lectura y detalles de vestuario. */
+body { color: #242124; }
+.paper h2, .date-section h2, .paper h2 i, .story-text h3, .families h3, .venue-details h3, .venue-details h3 i { color: #7d3549; }
+.story-text > p:not(.story-caption):not(.story-signature), .family-grid p:not(.family-label), .venue-details p[data-venue], .attire-description, .gifts-copy, .rsvp-intro, .form-hint { color: #242124; }
+.venue-details [data-map] { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; }
+.maps-icon { width: 1.15rem; height: 1.15rem; flex: none; }
+.attire-restrictions { width: min(100%, 25rem); margin: 1rem auto 0; }
+.attire-restrictions #attire-colors { margin: 0; color: #242124; font: italic 1.25rem/1.3 var(--serif); }
+.color-swatches { display: block; width: min(100%, 19rem); height: auto; margin: -.15rem auto -1rem; }
+.color-labels { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 19rem); margin: 0 auto; gap: .2rem; }
+.attire .color-labels p { margin: 0; color: #242124; font: 500 1rem/1.2 var(--serif); }
+.color-labels span { display: block; margin-bottom: .25rem; color: #765a62; font: 600 .63rem/1.2 "DM Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.gifts { padding-bottom: clamp(2.75rem, 6vw, 4.5rem); }
+.rsvp { padding-top: clamp(2.2rem, 5vw, 4rem); }
+.rsvp-inner { padding-top: 1.5rem; }

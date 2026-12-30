@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/relieve-blanco.png" as="image">
   <link rel="preload" href="assets/lacre-bt.png" as="image">
   <link rel="stylesheet" href="estilos.css?v=20261203-5">
-  <link rel="stylesheet" href="paleta-borgona.css?v=7">
+  <link rel="stylesheet" href="paleta-borgona.css?v=8">
   <script src="boda.js?v=2" defer></script>
   <script src="materiales.js?v=3" defer></script>
   <script src="invitacion.js?v=20261203-4" defer></script>
@@ -143,7 +143,7 @@
               <p class="eyebrow reveal">Ceremonia</p>
               <h3 class="reveal chapel-name"><i>Capilla de<br>Nuestra Señora<br>de Lourdes</i></h3>
               <p data-venue class="reveal">Calle 13 # 27-43 · Barrio San Felipe, junto al Museo Taminango · Pasto · Hora por confirmar</p>
-              <a class="text-link reveal" data-map hidden>Cómo llegar</a>
+              <a class="text-link reveal" data-map hidden><svg class="maps-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 2a8 8 0 0 0-6.8 12.2L12 22l3.1-4.2-3.6-5.3a3 3 0 0 1-2.2-2.9L5.2 8A8 8 0 0 1 12 2Z"/><path fill="#34A853" d="M12 2a8 8 0 0 1 6.9 4L14.5 9a3 3 0 0 0-5.2.6L5.2 8A8 8 0 0 1 12 2Z"/><path fill="#FBBC04" d="M18.9 6A8 8 0 0 1 19 14l-3.9 3.8-3.6-5.3a3 3 0 0 0 3-3.5Z"/><path fill="#EA4335" d="M19 14a8 8 0 0 1-.2.2L12 22l3.1-4.2Z"/></svg><span>Cómo llegar</span></a>
             </div>
           </article>
           <article class="venue" data-event="recepcion">
@@ -152,7 +152,7 @@
               <p class="eyebrow reveal">Recepción</p>
               <h3 class="reveal">Salón de eventos 247</h3>
               <p data-venue class="reveal">Carrera 19 # 16-80 · Junto a la Honda de las Américas · Pasto · Hora por confirmar</p>
-              <a class="text-link reveal" data-map hidden>Cómo llegar</a>
+              <a class="text-link reveal" data-map hidden><svg class="maps-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 2a8 8 0 0 0-6.8 12.2L12 22l3.1-4.2-3.6-5.3a3 3 0 0 1-2.2-2.9L5.2 8A8 8 0 0 1 12 2Z"/><path fill="#34A853" d="M12 2a8 8 0 0 1 6.9 4L14.5 9a3 3 0 0 0-5.2.6L5.2 8A8 8 0 0 1 12 2Z"/><path fill="#FBBC04" d="M18.9 6A8 8 0 0 1 19 14l-3.9 3.8-3.6-5.3a3 3 0 0 0 3-3.5Z"/><path fill="#EA4335" d="M19 14a8 8 0 0 1-.2.2L12 22l3.1-4.2Z"/></svg><span>Cómo llegar</span></a>
             </div>
           </article>
         </div>
@@ -165,17 +165,21 @@
           <img src="assets/pareja-mancha-4.png" alt="Retrato de Bayron y Tania abrazados" loading="lazy" decoding="async">
         </figure>
         <p class="eyebrow reveal">Código de vestuario</p>
-        <h2 id="attire-title" class="reveal">Elegancia<br><i>formal</i></h2>
+        <h2 id="attire-title" class="reveal">Elegancia<br><i>semiformal</i></h2>
         <div class="attire-outfits">
           <figure class="attire-art reveal">
-            <img src="assets/vestido-blanco.png" width="640" height="960" alt="Ilustración de un vestido largo formal" loading="lazy">
+            <img src="assets/vestido-gris.png" width="1024" height="1536" alt="Ilustración de un vestido gris" loading="lazy">
           </figure>
           <figure class="attire-art attire-suit reveal">
             <img src="assets/traje-blanco.png" width="640" height="960" alt="Ilustración de un traje formal con camisa y corbatín" loading="lazy">
           </figure>
         </div>
-        <p class="attire-description reveal">Acompáñanos con vestimenta formal.</p>
-        <p id="attire-colors" class="reveal">Tonos por confirmar</p>
+        <div class="attire-restrictions reveal" aria-label="Colores que se deben evitar">
+          <p id="attire-colors">Colores que se deben evitar</p>
+          <img class="color-swatches" src="assets/manchas-colores.png" alt="" width="2172" height="724" loading="lazy">
+          <div class="color-labels"><p><span>Damas</span>Vino tinto</p><p><span>Damas</span>Blanco</p><p><span>Hombres</span>Azul</p></div>
+        </div>
+        <p class="attire-description reveal">Acompáñanos con vestimenta semiformal.</p>
       </div>
     </section>
 
