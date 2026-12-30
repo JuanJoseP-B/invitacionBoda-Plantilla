@@ -10,12 +10,43 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const motionPreview = new URLSearchParams(location.search).get("vista") !== "sin-animacion";
 page.classList.toggle("motion-preview", motionPreview);
 let materialsReady;
+const music = document.querySelector('#wedding-music');
+const musicToggle = document.querySelector('.music-toggle');
+const musicLabel = musicToggle.querySelector('.music-label');
+let musicSuppressed = false;
+
+function updateMusicControl() {
+  const playing = !music.paused;
+  musicToggle.setAttribute('aria-pressed', String(playing));
+  musicToggle.setAttribute('aria-label', playing ? 'Silenciar música' : 'Activar música');
+  musicLabel.textContent = playing ? 'Silenciar' : 'Activar música';
+  musicToggle.classList.toggle('is-playing', playing);
+}
+
+async function startMusic() {
+  if (musicSuppressed) return;
+  try { await music.play(); } catch { /* El navegador puede requerir una interacción. */ }
+  updateMusicControl();
+}
+
+music.addEventListener('play', updateMusicControl);
+music.addEventListener('pause', updateMusicControl);
+musicToggle.addEventListener('click', () => {
+  if (!music.paused) {
+    musicSuppressed = true;
+    music.pause();
+  } else {
+    musicSuppressed = false;
+    startMusic();
+  }
+});
 
 function waitForAnimations(target, options) {
   return Promise.allSettled(target.getAnimations(options).map(animation => animation.finished));
 }
 
 async function openInvitation() {
+  startMusic();
   if (!reducedMotion.matches || motionPreview) {
     envelope.classList.add("is-tracing");
     await waitForAnimations(flap, { subtree: true });
@@ -55,6 +86,8 @@ if (!location.hash || location.hash === "#inicio") {
     materialsReady = weddingMaterialMotion.prepare(opening).catch(() => null);
   }
   window.setTimeout(openInvitation, 6000);
+} else {
+  startMusic();
 }
 
 const dateLabel = document.querySelector(".date-arch time");

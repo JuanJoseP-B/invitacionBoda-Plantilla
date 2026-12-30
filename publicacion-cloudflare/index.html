@@ -10,14 +10,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/relieve-azul.jpg" as="image">
   <link rel="preload" href="assets/lacre-bt.png" as="image">
-  <link rel="stylesheet" href="estilos.css?v=20261203-2">
+  <link rel="stylesheet" href="estilos.css?v=20261203-3">
   <script src="boda.js" defer></script>
   <script src="materiales.js" defer></script>
-  <script src="invitacion.js?v=20261203-2" defer></script>
+  <script src="invitacion.js?v=20261203-3" defer></script>
   <script src="asistencia.js" defer></script>
 
 </head>
 <body>
+  <audio id="wedding-music" src="assets/prometo-instrumental.mp3" preload="none" loop></audio>
+  <button class="music-toggle" type="button" aria-label="Activar música" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Activar música</span>
+  </button>
   <main>
     <header class="opening" id="inicio" aria-label="Portada de la invitación">
       <div class="hero">
@@ -93,7 +97,7 @@
               <p>Gerci Adalverto Bravo Hernandez</p>
               <p>Nelly Rubi Hernandez Arteaga</p>
             </div>
-            <div>
+            <div class="family-bride">
               <p class="family-label">De la novia</p>
               <p>Ana Patricia Cortez Bastidas</p>
             </div>
