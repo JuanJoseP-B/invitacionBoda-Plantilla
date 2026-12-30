@@ -93,3 +93,9 @@
 .submit-rsvp { background: #8b5f6d; }
 .closing { color: #76565e; }
 .signature i { color: #ae8792; }
+
+/* Fotografías sin marco rígido, con contornos suaves y asimétricos. */
+.couple-photo { width: min(80%, 21rem); margin: 2.3rem auto; overflow: hidden; border-radius: 30% 26% 17% 21% / 18% 19% 13% 15%; }
+.couple-photo img, .story-art.couple-photo img { display: block; width: 100%; height: auto; mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+.family-photo { margin-top: 2.5rem; margin-bottom: 0; }
+.attire-photo { margin-top: 0; margin-bottom: 2.3rem; }
