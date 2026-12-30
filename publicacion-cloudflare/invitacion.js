@@ -1,9 +1,7 @@
 const envelope = document.querySelector(".envelope-stage");
-const openButton = document.querySelector(".open-envelope");
 const opening = document.querySelector(".opening");
 const hero = document.querySelector(".hero");
 const flap = envelope.querySelector(".envelope-flap");
-const names = document.querySelector(".hero h1");
 const invitationBody = document.querySelector(".invitation-body");
 const page = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -18,7 +16,6 @@ function waitForAnimations(target, options) {
 }
 
 async function openInvitation() {
-  openButton.setAttribute("aria-disabled", "true");
   if (!reducedMotion.matches || motionPreview) {
     envelope.classList.add("is-tracing");
     await waitForAnimations(flap, { subtree: true });
@@ -45,7 +42,6 @@ async function openInvitation() {
   hero.inert = false;
   invitationBody.inert = false;
   page.classList.remove("opening-locked");
-  names.focus({ preventScroll: true });
 }
 
 if (!location.hash || location.hash === "#inicio") {
@@ -58,7 +54,7 @@ if (!location.hash || location.hash === "#inicio") {
   if (!reducedMotion.matches || motionPreview) {
     materialsReady = weddingMaterialMotion.prepare(opening).catch(() => null);
   }
-  openButton.addEventListener("click", openInvitation, { once: true });
+  window.setTimeout(openInvitation, 6000);
 }
 
 const dateLabel = document.querySelector(".date-arch time");
@@ -128,6 +124,6 @@ if ("IntersectionObserver" in window && (!reducedMotion.matches || motionPreview
     });
   }, { threshold: 0.08 });
 
-  document.querySelectorAll(".reveal, .story-reveal").forEach((element) => observer.observe(element));
+  document.querySelectorAll(".reveal, .story-reveal, .rsvp-unfold").forEach((element) => observer.observe(element));
   document.documentElement.classList.add("observe-reveals");
 }

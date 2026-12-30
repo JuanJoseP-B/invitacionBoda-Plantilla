@@ -511,6 +511,21 @@ a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid cur
 .rsvp-inner { max-width: 40rem; margin: auto; padding: 2.5rem 1rem; }
 .rsvp-intro { max-width: 25rem; margin: 1.3rem auto 0; font: 500 1.3rem/1.4 var(--serif); }
 .rsvp-form, .admin-login { display: grid; gap: .7rem; text-align: left; max-width: 27rem; margin: 2rem auto 0; }
+.rsvp-unfold { position: relative; isolation: isolate; }
+.observe-reveals .rsvp-unfold:not(.is-visible):not(:focus-within) > :not([hidden]) { opacity: 0; transform: translateY(1rem) scale(.96); }
+.observe-reveals .rsvp-unfold.is-visible::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.25rem; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 15%, #d7e2f080, transparent 70%);
+  transform-origin: 50% 12%; animation: rsvp-light 1.35s ease-out both;
+}
+.observe-reveals .rsvp-unfold.is-visible > :not([hidden]) { transform-origin: 50% 0; animation: rsvp-emerge .7s var(--ease) both; }
+.observe-reveals .rsvp-unfold.is-visible > :nth-child(2) { animation-delay: .12s; }
+.observe-reveals .rsvp-unfold.is-visible > :nth-child(3) { animation-delay: .24s; }
+.observe-reveals .rsvp-unfold.is-visible > :nth-child(4) { animation-delay: .12s; }
+.observe-reveals .rsvp-unfold.is-visible > :nth-child(5) { animation-delay: .38s; }
+.observe-reveals .rsvp-unfold.is-visible > :nth-child(6) { animation-delay: .45s; }
+@keyframes rsvp-emerge { from { opacity: 0; transform: translateY(1rem) scale(.96); filter: blur(3px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes rsvp-light { from { opacity: 0; transform: scale(.3); } 45% { opacity: .85; } to { opacity: .4; transform: scale(1); } }
 .rsvp-form label, .rsvp-form legend, .admin-login label { color: #5c6f89; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .rsvp-form input[type="text"], .rsvp-form input:not([type]), .admin-login input {
   width: 100%; min-height: 3.1rem; border: 1px solid #b8c5d5; border-radius: .45rem;
@@ -574,6 +589,8 @@ a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid cur
   html:not(.motion-preview).observe-reveals .reveal { opacity: 1; translate: none; }
   html:not(.motion-preview).observe-reveals .story-reveal { opacity: 1; transform: none; }
   html:not(.motion-preview).observe-reveals .story-art img { transform: none; }
+  html:not(.motion-preview).observe-reveals .rsvp-unfold > :not([hidden]) { opacity: 1; transform: none; animation: none; filter: none; }
+  html:not(.motion-preview).observe-reveals .rsvp-unfold::before { animation: none; }
   html:not(.motion-preview) .attire-art img { animation: none; }
   html:not(.motion-preview) .gifts-art { animation: none; }
   .curtains-opening:not(.motion-preview) .curtain { display: none; }
