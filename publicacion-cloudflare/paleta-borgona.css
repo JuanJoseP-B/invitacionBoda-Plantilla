@@ -126,3 +126,18 @@ body { color: #242124; }
 .gifts { padding-bottom: clamp(2.75rem, 6vw, 4.5rem); }
 .rsvp { padding-top: clamp(2.2rem, 5vw, 4rem); }
 .rsvp-inner { padding-top: 1.5rem; }
+
+/* Separación de la foto y mayor claridad en la confirmación. */
+.date-section .couple-photo { margin-top: 2.4rem; }
+.rsvp-inner > .eyebrow { margin-bottom: .9rem; }
+.rsvp-form { padding: clamp(1rem, 4vw, 1.5rem); gap: .85rem; border: 1px solid #e5d5db; border-radius: 1rem; background: #fff; box-shadow: 0 .5rem 1.8rem #6e394513; }
+.rsvp-form > label, .rsvp-form legend { color: #603746; font-size: .82rem; letter-spacing: .09em; }
+.rsvp-form #guest-name { min-height: 3.4rem; border: 1.5px solid #ad8b96; background: #fffdfd; color: #242124; }
+.rsvp-form #guest-name::placeholder { color: #746a6d; opacity: 1; }
+.rsvp-form #guest-name:focus-visible { outline: 2px solid #874d60; outline-offset: 2px; border-color: #874d60; }
+.attendance-options { gap: .7rem; }
+.attendance-options span { position: relative; min-height: 5.6rem; padding: 1rem .5rem .7rem; border: 1.5px solid #b696a0; background: #fdf9fa; color: #3d2b31; box-shadow: 0 .2rem .6rem #6c364410; }
+.attendance-options span::before { content: ""; position: absolute; top: .55rem; left: .6rem; width: .85rem; height: .85rem; border: 1.5px solid #987583; border-radius: 50%; background: #fff; }
+.attendance-options input:checked + span { border-color: #783b4f; background: #f5e8ed; box-shadow: inset 0 0 0 1px #783b4f, 0 .2rem .6rem #6c36441a; }
+.attendance-options input:checked + span::before { border-color: #783b4f; background: #783b4f; box-shadow: inset 0 0 0 3px #fff; }
+.attendance-options input:focus-visible + span { outline: 2px solid #783b4f; outline-offset: 3px; }
