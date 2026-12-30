@@ -19,6 +19,7 @@ function updateMusicControl() {
   const playing = !music.paused;
   musicToggle.setAttribute('aria-pressed', String(playing));
   musicToggle.setAttribute('aria-label', playing ? 'Silenciar música' : 'Activar música');
+  musicToggle.title = playing ? 'Silenciar música' : 'Activar música';
   musicLabel.textContent = playing ? 'Silenciar' : 'Activar música';
   musicToggle.classList.toggle('is-playing', playing);
 }
@@ -63,6 +64,7 @@ async function openInvitation() {
   }
 
   envelope.hidden = true;
+  musicToggle.hidden = false;
   opening.classList.add("curtains-opening");
   const materials = await materialsReady;
   if (materials) await materials.openCurtains();
@@ -87,6 +89,7 @@ if (!location.hash || location.hash === "#inicio") {
   }
   window.setTimeout(openInvitation, 6000);
 } else {
+  musicToggle.hidden = false;
   startMusic();
 }
 

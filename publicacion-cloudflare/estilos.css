@@ -25,8 +25,10 @@ a, button { color: inherit; }
 a:focus-visible, button:focus-visible, h1:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
 .eyebrow { font-size: .77rem; font-weight: 600; letter-spacing: .2em; line-height: 1.5; text-transform: uppercase; }
 
-.music-toggle { position: fixed; z-index: 100; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .8rem; border: 1px solid #c4cede; border-radius: 999px; background: #f8f7f2ed; color: #3d526f; box-shadow: 0 4px 18px #14233b20; font: 500 .72rem/1 "DM Sans", sans-serif; cursor: pointer; }
-.music-icon { font-size: 1rem; line-height: 1; }
+.music-toggle { position: fixed; z-index: 100; top: max(.85rem, env(safe-area-inset-top)); right: max(.85rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid #c4cede9c; border-radius: 50%; background: #f8f7f2df; color: #526680; box-shadow: 0 3px 12px #14233b1a; cursor: pointer; }
+.music-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.music-icon { position: relative; font-size: 1.1rem; line-height: 1; }
+.music-toggle:not(.is-playing) .music-icon::after { content: ""; position: absolute; width: 1.15rem; height: 1px; background: currentColor; left: -.14rem; top: 50%; transform: rotate(-45deg); }
 .music-toggle.is-playing .music-icon { animation: music-pulse 2.8s ease-in-out infinite; }
 @keyframes music-pulse { 50% { transform: translateY(-2px); opacity: .65; } }
 
