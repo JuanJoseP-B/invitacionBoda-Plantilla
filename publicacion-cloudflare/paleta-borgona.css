@@ -1,0 +1,62 @@
+:root {
+  --navy: #502632;
+  --night: #351723;
+  --blue: #9a6270;
+  --silver: #d3b381;
+  --ivory: #faf5ed;
+  --ink: #4d3034;
+  --rule: #c9ab83;
+}
+
+/* Las fotografías conservan sus colores originales; solo se matizan las ilustraciones. */
+.hero-world { filter: hue-rotate(112deg) saturate(.65) sepia(.13); }
+.hero-arch-foreground { filter: hue-rotate(112deg) saturate(.65) sepia(.13) drop-shadow(0 5px 8px #38172180); }
+.hero-art { background: #4b2532; }
+.hero-art::before { background: radial-gradient(ellipse at 50% 55%, #30111b77 0%, #4d1d2b4d 32%, transparent 66%); }
+.hero-copy { color: #542a36; text-shadow: 0 1px 2px #fff8eeaa; }
+.hero-copy::before { background: radial-gradient(ellipse closest-side at 50% 50%, #fffaf2 0%, #f9f0e7f5 48%, #eddccece 70%, #d6b8a67a 85%, transparent 100%); }
+.hero-copy h1 i { color: #8d5a55; }
+.curtain, .curtain-mesh, .paper-mesh { filter: hue-rotate(112deg) saturate(.7) sepia(.12); }
+.envelope-front, .envelope-flap { filter: hue-rotate(112deg) saturate(.7) sepia(.12); }
+.seal img { filter: sepia(.65) saturate(1.1) hue-rotate(350deg) drop-shadow(0 .4rem .6rem #34151b91); }
+.seam-edge { stroke: #6337438c; }
+.music-toggle { border-color: #c9ad889c; background: #faf5edeb; color: #713d48; box-shadow: 0 3px 12px #4b1b291a; }
+.paper, .date-section { background: radial-gradient(ellipse at 50% 8%, #f3e8df, transparent 75%), var(--ivory); }
+.story-botanical, .story-art img, .venue-art, .attire-art img, .gifts-art, .rsvp-art { filter: hue-rotate(112deg) saturate(.68) sepia(.12); }
+.story-kicker, .story-caption, .family-label, .venue-heading-label, .venue-details .eyebrow, .gifts .eyebrow { color: #906b5a; }
+.story h2 i, .story-text h3, .story-text .story-signature, .families h3, .venue-details h3 i, .attire h2 i, .gifts h2 i { color: #813b4c; }
+.story-rule { background: #bc9970; }
+.family-grid > div + div { border-color: #d6c1ac; }
+.date-arch { border-color: #9e6d57; box-shadow: inset 0 3px 0 #fffaf0, 0 -2px 0 #eadac6; }
+.date-arch::before { border-color: #d0b18b; }
+.countdown > div { border-color: #d7c0a8; background: linear-gradient(155deg, #fffefa, #f1e4d8); box-shadow: 0 .35rem .8rem #592b3012, inset 0 0 0 3px #ffffff9c; }
+.countdown > div::before { background: #bc9670; }
+.countdown span { color: #713746; }
+.countdown small, .venue-details p[data-venue], #attire-colors { color: #84635f; }
+.venue-details [data-map] { border-color: #d0b8a1; color: #713746; }
+.venue-details [data-map]:hover { background: #f2e5dc; }
+.attire-art::before { background: radial-gradient(ellipse, #e8cbbd76, transparent 70%); }
+.observe-reveals .rsvp-unfold.is-visible::before { background: radial-gradient(ellipse at 50% 15%, #ead8c780, transparent 70%); }
+.rsvp-form label, .rsvp-form legend { color: #80575b; }
+.rsvp-form input[type="text"], .rsvp-form input:not([type]), .attendance-options span, .guest-stepper { border-color: #d4bcb0; }
+.attendance-options small, .form-hint, #rsvp-status { color: #826568; }
+.attendance-options input:checked + span { border-color: #814555; background: #f4e6e2; box-shadow: inset 0 0 0 1px #814555; }
+.attendance-options input:focus-visible + span { outline-color: #814555; }
+.guest-stepper button { background: #f2e5df; color: #713746; }
+.submit-rsvp { background: #713746; }
+.closing { background: radial-gradient(ellipse at 50% 0%, #804d50, transparent 70%), var(--night); }
+
+.moments { overflow: hidden; padding-block: clamp(4rem, 9vw, 7rem); }
+.moments-inner { width: min(100%, 35rem); margin: 0 auto; }
+.moments .eyebrow { color: #99755c; }
+.moments h2 { line-height: .94; }
+.moments h2 i { display: block; color: #813b4c; font-weight: 400; }
+.moments-intro { margin: 1.1rem auto 0; font: italic 1.35rem/1.4 var(--serif); color: #87605e; }
+.moments-photos { display: flex; flex-direction: column; gap: 1.6rem; margin: 2.4rem auto 0; }
+.moment-photo { position: relative; width: 78%; margin: 0; }
+.moment-feature { width: 92%; align-self: center; }
+.moment-left { align-self: flex-start; }
+.moment-right { align-self: flex-end; }
+.moment-photo img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 74%, transparent 100%); mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 74%, transparent 100%); }
+.moments-ending { margin-top: 1.8rem; color: #813b4c; font: 400 clamp(2rem, 8vw, 3rem)/1.2 "Pinyon Script", cursive; }
+@media (min-width: 48rem) { .moments-photos { width: min(100%, 30rem); } }
