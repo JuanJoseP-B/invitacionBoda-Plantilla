@@ -3,26 +3,28 @@
   --night: #351723;
   --blue: #9a6270;
   --silver: #d3b381;
-  --ivory: #faf5ed;
+  --ivory: #ffffff;
   --ink: #4d3034;
   --rule: #c9ab83;
 }
 
-/* Las fotografías conservan sus colores originales; solo se matizan las ilustraciones. */
-.hero-world { filter: hue-rotate(112deg) saturate(.65) sepia(.13); }
-.hero-arch-foreground { filter: hue-rotate(112deg) saturate(.65) sepia(.13) drop-shadow(0 5px 8px #38172180); }
-.hero-art { background: #4b2532; }
-.hero-art::before { background: radial-gradient(ellipse at 50% 55%, #30111b77 0%, #4d1d2b4d 32%, transparent 66%); }
+.hero-world { background-image: url('assets/arco-claro.png'); }
+.opening { background: #fff; }
+.hero-arch-foreground { filter: drop-shadow(0 5px 8px #74574430); }
+@media (min-aspect-ratio: 6/5) { .hero-world { background-image: url('assets/arco-ancho-claro.png'); } }
+.hero-art { background: #fff; }
+.hero-art::before { background: none; }
+.hero-art::after { background: radial-gradient(ellipse 13% 9% at 50% 22%, #f4dfc955, transparent 100%); }
 .hero-copy { color: #542a36; text-shadow: 0 1px 2px #fff8eeaa; }
-.hero-copy::before { background: radial-gradient(ellipse closest-side at 50% 50%, #fffaf2 0%, #f9f0e7f5 48%, #eddccece 70%, #d6b8a67a 85%, transparent 100%); }
+.hero-copy::before { background: radial-gradient(ellipse closest-side at 50% 50%, #fffdfbe8 0%, #fffaf5bd 52%, transparent 100%); }
 .hero-copy h1 i { color: #8d5a55; }
-.curtain, .curtain-mesh, .paper-mesh { filter: hue-rotate(112deg) saturate(.7) sepia(.12); }
-.envelope-front, .envelope-flap { filter: hue-rotate(112deg) saturate(.7) sepia(.12); }
+.curtain::before { background: repeating-linear-gradient(96deg, #e8dfd7 0%, #fffdf9 6%, #eaded4 13%, #d1beb1 18%, #f4ede7 24%); }
+.curtain::after { background-image: url('assets/cortina-clara.png'); }
+.envelope-front, .envelope-flap { background-image: url('assets/relieve-claro.png'); filter: none; }
 .seal img { filter: sepia(.65) saturate(1.1) hue-rotate(350deg) drop-shadow(0 .4rem .6rem #34151b91); }
 .seam-edge { stroke: #6337438c; }
 .music-toggle { border-color: #c9ad889c; background: #faf5edeb; color: #713d48; box-shadow: 0 3px 12px #4b1b291a; }
-.paper, .date-section { background: radial-gradient(ellipse at 50% 8%, #f3e8df, transparent 75%), var(--ivory); }
-.story-botanical, .story-art img, .venue-art, .attire-art img, .gifts-art, .rsvp-art { filter: hue-rotate(112deg) saturate(.68) sepia(.12); }
+.paper, .date-section { background: #fff; }
 .story-kicker, .story-caption, .family-label, .venue-heading-label, .venue-details .eyebrow, .gifts .eyebrow { color: #906b5a; }
 .story h2 i, .story-text h3, .story-text .story-signature, .families h3, .venue-details h3 i, .attire h2 i, .gifts h2 i { color: #813b4c; }
 .story-rule { background: #bc9970; }
@@ -44,7 +46,8 @@
 .attendance-options input:focus-visible + span { outline-color: #814555; }
 .guest-stepper button { background: #f2e5df; color: #713746; }
 .submit-rsvp { background: #713746; }
-.closing { background: radial-gradient(ellipse at 50% 0%, #804d50, transparent 70%), var(--night); }
+.closing { color: #704b52; background: #fff; }
+.signature i { color: #b49976; }
 
 .moments { overflow: hidden; padding-block: clamp(4rem, 9vw, 7rem); }
 .moments-inner { width: min(100%, 35rem); margin: 0 auto; }
