@@ -141,3 +141,15 @@ body { color: #242124; }
 .attendance-options input:checked + span { border-color: #783b4f; background: #f5e8ed; box-shadow: inset 0 0 0 1px #783b4f, 0 .2rem .6rem #6c36441a; }
 .attendance-options input:checked + span::before { border-color: #783b4f; background: #783b4f; box-shadow: inset 0 0 0 3px #fff; }
 .attendance-options input:focus-visible + span { outline: 2px solid #783b4f; outline-offset: 3px; }
+
+/* Un detalle floral une las secciones sin interrumpir el fondo blanco. */
+.floral-divider { width: min(75%, 21rem); margin: -1rem auto -1.4rem; position: relative; z-index: 1; }
+.floral-divider img { display: block; width: 100%; height: auto; }
+.closing { padding: 0 1.25rem 3rem; }
+.closing-portrait { position: relative; width: min(100%, 28rem); margin: 0 auto; }
+.closing-portrait > img { display: block; width: 100%; height: auto; }
+.closing-copy { position: absolute; inset: auto 0 0; padding: 4.5rem 1rem 1rem; background: linear-gradient(to bottom, transparent, #fffffff0 48%, #fff 92%); text-align: center; color: #623d49; }
+.closing-message { font: italic 400 clamp(1.9rem, 7vw, 2.8rem)/1.03 var(--serif); }
+.closing-thanks { margin: .65rem 0; color: #51464a; font: italic 400 .95rem/1.3 var(--serif); }
+.closing-copy .signature { margin: .4rem 0 0; font: 400 clamp(2.4rem, 9vw, 3.5rem)/1 "Pinyon Script", cursive; }
+.closing-return { padding-top: 1rem; }

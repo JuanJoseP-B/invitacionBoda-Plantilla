@@ -11,7 +11,7 @@
   <link rel="preload" href="assets/relieve-blanco.png" as="image">
   <link rel="preload" href="assets/lacre-bt.png" as="image">
   <link rel="stylesheet" href="estilos.css?v=20261203-5">
-  <link rel="stylesheet" href="paleta-borgona.css?v=9">
+  <link rel="stylesheet" href="paleta-borgona.css?v=10">
   <script src="boda.js?v=2" defer></script>
   <script src="materiales.js?v=3" defer></script>
   <script src="invitacion.js?v=20261203-4" defer></script>
@@ -19,7 +19,7 @@
 
 </head>
 <body>
-  <audio id="wedding-music" src="assets/prometo-instrumental.mp3" preload="none" loop></audio>
+  <audio id="wedding-music" src="assets/hasta-mi-final.mp3" preload="none" loop></audio>
   <button class="music-toggle" type="button" aria-label="Activar música" aria-pressed="false" hidden>
     <span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Activar música</span>
   </button>
@@ -192,6 +192,8 @@
       </div>
     </section>
 
+    <div class="floral-divider reveal" aria-hidden="true"><img src="assets/ramillete-separador.png" alt="" loading="lazy" decoding="async"></div>
+
     <section class="rsvp paper" id="confirmacion" aria-labelledby="rsvp-title">
       <div class="rsvp-inner">
         <p class="eyebrow reveal">Confirmación de asistencia</p>
@@ -221,16 +223,19 @@
           <button class="submit-rsvp" type="submit">Enviar confirmación</button>
           <p id="rsvp-status" role="status" aria-live="polite"></p>
         </form>
-        <figure class="couple-photo reveal">
-          <img src="assets/pareja-mancha-5.png" alt="Bayron y Tania junto a su perrita" loading="lazy" decoding="async">
-        </figure>
       </div>
     </section>
 
     <footer class="closing">
-      <div>
-        <p class="reveal">Nos vemos bajo el arco</p>
-        <p class="signature reveal">Bayron <i>&amp;</i> Tania</p>
+      <div class="closing-portrait reveal">
+        <img src="assets/pareja-mancha-5.png" alt="Bayron y Tania junto a su perrita" loading="lazy" decoding="async">
+        <div class="closing-copy">
+          <p class="closing-message">Te esperamos<br><i>bajo el arco</i></p>
+          <p class="closing-thanks">Gracias por ser parte de nuestra historia</p>
+          <p class="signature">Bayron <i>&amp;</i> Tania</p>
+        </div>
+      </div>
+      <div class="closing-return">
         <a class="text-link reveal" href="#inicio">Volver al inicio</a>
       </div>
     </footer>
