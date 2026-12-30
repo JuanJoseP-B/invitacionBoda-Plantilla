@@ -8,10 +8,10 @@
   --rule: #c9ab83;
 }
 
-.hero-world { background-image: url('assets/arco-claro.png'); }
+.hero-world { background-image: url('assets/arco-blanco.png'); }
 .opening { background: #fff; }
 .hero-arch-foreground { filter: drop-shadow(0 5px 8px #74574430); }
-@media (min-aspect-ratio: 6/5) { .hero-world { background-image: url('assets/arco-ancho-claro.png'); } }
+@media (min-aspect-ratio: 6/5) { .hero-world { background-image: url('assets/arco-ancho-blanco.png'); } }
 .hero-art { background: #fff; }
 .hero-art::before { background: none; }
 .hero-art::after { background: radial-gradient(ellipse 13% 9% at 50% 22%, #f4dfc955, transparent 100%); }
@@ -19,8 +19,8 @@
 .hero-copy::before { background: radial-gradient(ellipse closest-side at 50% 50%, #fffdfbe8 0%, #fffaf5bd 52%, transparent 100%); }
 .hero-copy h1 i { color: #8d5a55; }
 .curtain::before { background: repeating-linear-gradient(96deg, #e8dfd7 0%, #fffdf9 6%, #eaded4 13%, #d1beb1 18%, #f4ede7 24%); }
-.curtain::after { background-image: url('assets/cortina-clara.png'); }
-.envelope-front, .envelope-flap { background-image: url('assets/relieve-claro.png'); filter: none; }
+.curtain::after { background-image: url('assets/cortina-blanca.png'); }
+.envelope-front, .envelope-flap { background-image: url('assets/relieve-blanco.png'); filter: none; }
 .seal img { filter: sepia(.65) saturate(1.1) hue-rotate(350deg) drop-shadow(0 .4rem .6rem #34151b91); }
 .seam-edge { stroke: #6337438c; }
 .music-toggle { border-color: #c9ad889c; background: #faf5edeb; color: #713d48; box-shadow: 0 3px 12px #4b1b291a; }
@@ -63,3 +63,33 @@
 .moment-photo img { display: block; width: 100%; height: auto; -webkit-mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 74%, transparent 100%); mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 74%, transparent 100%); }
 .moments-ending { margin-top: 1.8rem; color: #813b4c; font: 400 clamp(2rem, 8vw, 3rem)/1.2 "Pinyon Script", cursive; }
 @media (min-width: 48rem) { .moments-photos { width: min(100%, 30rem); } }
+
+/* Blanco predominante; borgoña solo en tipografía y pequeños acentos. */
+:root { --ivory: #fff; --ink: #503e42; --silver: #e3dfe0; --rule: #dfd7da; --night: #fff; }
+.opening, .hero-art, .paper, .date-section, .closing { background: #fff; }
+.hero-arch-foreground { filter: drop-shadow(0 5px 8px #57505430); }
+.curtain::before { background: repeating-linear-gradient(96deg, #eae9e9 0%, #fff 6%, #eeeded 13%, #d2cfd0 18%, #f8f8f8 24%); }
+.hero-copy { color: #67424c; text-shadow: 0 1px 2px #fff; }
+.hero-copy::before { background: radial-gradient(ellipse closest-side, #ffffffdc 0%, #ffffff8a 60%, transparent 100%); }
+.hero-art::after { background: radial-gradient(ellipse 13% 9% at 50% 22%, #fff9, transparent 100%); }
+.seal img { filter: drop-shadow(0 .4rem .6rem #4b404444); }
+.seam-edge { stroke: #8e7f8480; }
+.music-toggle { border-color: #ded8db; background: #fffffff0; color: #805966; }
+.story-kicker, .story-caption, .family-label, .venue-heading-label, .venue-details .eyebrow, .gifts .eyebrow, .rsvp-form label, .rsvp-form legend { color: #805f68; }
+.story h2 i, .story-text h3, .story-text .story-signature, .families h3, .venue-details h3 i, .attire h2 i, .gifts h2 i { color: #885c69; }
+.story-rule { background: #b999a2; }
+.family-grid > div + div, .date-arch::before { border-color: #e2d8db; }
+.date-arch { border-color: #b995a0; box-shadow: inset 0 3px 0 #fff, 0 -2px 0 #f1edef; }
+.countdown > div { border-color: #e2d8db; background: #fff; box-shadow: 0 .35rem .8rem #59333d0a; }
+.countdown > div::before { background: #bd9ea7; }
+.countdown span, .venue-details [data-map] { color: #805560; }
+.countdown small, .venue-details p[data-venue], #attire-colors, .form-hint, #rsvp-status { color: #806e73; }
+.venue-details [data-map] { border-color: #e0d8da; }
+.venue-details [data-map]:hover, .guest-stepper button { background: #faf7f8; }
+.attire-art::before { background: radial-gradient(ellipse, #f6f1f2, transparent 70%); }
+.observe-reveals .rsvp-unfold.is-visible::before { background: radial-gradient(ellipse at 50% 15%, #f5ecee80, transparent 70%); }
+.rsvp-form input[type="text"], .rsvp-form input:not([type]), .attendance-options span, .guest-stepper { border-color: #e0d9db; }
+.attendance-options input:checked + span { border-color: #a77c88; background: #fcf8f9; box-shadow: inset 0 0 0 1px #a77c88; }
+.submit-rsvp { background: #8b5f6d; }
+.closing { color: #76565e; }
+.signature i { color: #ae8792; }

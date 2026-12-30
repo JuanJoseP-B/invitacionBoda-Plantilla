@@ -239,8 +239,8 @@ const weddingMaterialMotion = (() => {
     const fabric = opening.querySelector(".curtain-mesh");
     const flap = opening.querySelector(".paper-mesh");
     const [cloth, paper] = await Promise.all([
-      loadSurface(fabric, "assets/seda-clara.png"),
-      loadSurface(flap, "assets/relieve-claro.png"),
+      loadSurface(fabric, "assets/seda-blanca.png"),
+      loadSurface(flap, "assets/relieve-blanco.png"),
     ]);
     if (!cloth || !paper) return null;
 
